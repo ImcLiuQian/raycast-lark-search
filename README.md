@@ -15,7 +15,7 @@ The demo and screenshot use fictional data and English labels. In Raycast, look 
 
 ## Features
 
-- **Bookmarks first.** Match words across the title and URL, including the hostname. Title matches rank higher, and folder tags help distinguish similar pages.
+- **Bookmarks first.** Match words against the title and hostname (not the URL path or query). Title matches rank higher, and folder tags help distinguish similar pages.
 - **Cloud docs below.** Filter by Docs, Sheets, Bitable, Wiki, Slides, MindNote, or File. Raycast remembers your selection. Titles display decoded characters such as `&` instead of `&amp;`.
 - **Links ready to share.** Copy a URL or a Markdown link with the result title as its label. For a document, you can also paste its URL directly into the frontmost app.
 
