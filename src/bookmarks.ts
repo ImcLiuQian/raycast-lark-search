@@ -118,21 +118,23 @@ export function searchBookmarks(all: Bookmark[], query: string, limit = 8): Book
   if (terms.length === 0) return [];
 
   const firstTerm = terms[0];
-  const scored: { bookmark: Bookmark; score: number }[] = [];
+  const scored: { bookmark: Bookmark; tier: number; score: number }[] = [];
 
   for (const bookmark of all) {
     const titleLower = bookmark.title.toLowerCase();
     const haystack = `${titleLower} ${bookmark.url.toLowerCase()}`;
     if (!terms.every((term) => haystack.includes(term))) continue;
 
+    const tier = terms.every((term) => titleLower.includes(term)) ? 1 : 0;
+
     let score = 0;
     if (titleLower.startsWith(firstTerm)) score += 3;
     if (titleLower.includes(fullQuery)) score += 2;
     if (getHostname(bookmark.url).toLowerCase().includes(firstTerm)) score += 1;
 
-    scored.push({ bookmark, score });
+    scored.push({ bookmark, tier, score });
   }
 
-  scored.sort((a, b) => b.score - a.score || a.bookmark.title.length - b.bookmark.title.length);
+  scored.sort((a, b) => b.tier - a.tier || b.score - a.score || a.bookmark.title.length - b.bookmark.title.length);
   return scored.slice(0, limit).map((entry) => entry.bookmark);
 }
