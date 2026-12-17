@@ -1,0 +1,34 @@
+{
+  "$schema": "https://www.raycast.com/schemas/extension.json",
+  "name": "lark-search",
+  "title": "Lark Search",
+  "description": "搜索 Chrome 书签和飞书文档",
+  "icon": "icon.png",
+  "author": "liutian",
+  "license": "MIT",
+  "platforms": ["macOS"],
+  "categories": ["Productivity"],
+  "commands": [
+    {
+      "name": "search-docs",
+      "title": "书签 + 飞书文档",
+      "subtitle": "Lark",
+      "description": "先搜 Chrome 书签，再搜飞书云文档",
+      "mode": "view",
+      "keywords": ["feishu", "lark", "doc", "文档", "fs", "bookmark", "书签"]
+    }
+  ],
+  "dependencies": {
+    "@raycast/api": "^2.17.1",
+    "@raycast/utils": "^2.3.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.0.2"
+  },
+  "scripts": {
+    "dev": "ray develop",
+    "build": "ray build"
+  }
+}
