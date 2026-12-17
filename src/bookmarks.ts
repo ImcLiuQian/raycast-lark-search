@@ -122,7 +122,7 @@ export function searchBookmarks(all: Bookmark[], query: string, limit = 8): Book
 
   for (const bookmark of all) {
     const titleLower = bookmark.title.toLowerCase();
-    const haystack = `${titleLower} ${bookmark.url.toLowerCase()}`;
+    const haystack = `${titleLower} ${getHostname(bookmark.url).toLowerCase()}`;
     if (!terms.every((term) => haystack.includes(term))) continue;
 
     const tier = terms.every((term) => titleLower.includes(term)) ? 1 : 0;
